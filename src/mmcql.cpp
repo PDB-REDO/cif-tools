@@ -32,7 +32,7 @@
 #include <cif++/category.hpp>
 #include <cif++/cql.hpp>
 #include <cif++/datablock.hpp>
-#include <cif++/gzio.hpp>
+#include <cif++/gxrio.hpp>
 #include <cif++/text.hpp>
 
 #include <memory>
@@ -414,7 +414,7 @@ void MMCQLApplication::loadCifFile(std::string_view f)
 	{
 		m_file_name = cif::trim_copy(f);
 
-		cif::gzio::ifstream in(m_file_name);
+		gxrio::ifstream in(m_file_name);
 		if (not in.is_open())
 			throw std::runtime_error("Could not open file " + m_file_name.string());
 

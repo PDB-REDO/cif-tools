@@ -24,16 +24,12 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include <chrono>
-#include <filesystem>
-#include <fstream>
-#include <stdexcept>
-
-#include <mcfp/mcfp.hpp>
-
-#include <cif++/cif++.hpp>
-
 #include "revision.hpp"
+#include <cif++/cif++.hpp>
+#include <cif++/gxrio.hpp>
+#include <filesystem>
+#include <mcfp/mcfp.hpp>
+#include <stdexcept>
 
 namespace fs = std::filesystem;
 
@@ -78,7 +74,7 @@ int pr_main(int argc, char *argv[])
 
 		fs::path file = input;
 
-		cif::gzio::ifstream in(file);
+		gxrio::ifstream in(file);
 
 		if (not in.is_open())
 			throw std::runtime_error("Could not open file " + file.string());
@@ -91,7 +87,7 @@ int pr_main(int argc, char *argv[])
 		if (config.operands().size() == 2)
 		{
 			file = config.operands().back();
-			cif::gzio::ofstream out(file);
+			gxrio::ofstream out(file);
 			f.save(out);
 		}
 		else

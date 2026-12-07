@@ -24,14 +24,11 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include <cif++/utilities.hpp>
-#include <fstream>
-
-#include <cif++/cif++.hpp>
-// #include <gxrio.hpp>
-#include <mcfp/mcfp.hpp>
-
 #include "revision.hpp"
+#include <cif++/cif++.hpp>
+#include <cif++/gxrio.hpp>
+#include <cif++/utilities.hpp>
+#include <mcfp/mcfp.hpp>
 
 class dummy_parser : public cif::sac_parser
 {
@@ -68,7 +65,7 @@ class dummy_parser : public cif::sac_parser
 
 void validate_syntax(const std::string &file)
 {
-	cif::gzio::ifstream in(file);
+	gxrio::ifstream in(file);
 	dummy_parser parser(in);
 	parser.parse_file();
 }
@@ -124,13 +121,13 @@ int pr_main(int argc, char *argv[])
 				db.set_validator(cif::validator_factory::instance().get(config.get<std::string>("dict")));
 			else
 				db.load_dictionary();
-			
+
 			if (db.get_validator() == nullptr)
 				db.set_validator(cif::validator_factory::instance().get("mmcif_pdbx.dic"));
 
 			if (not const_cast<const cif::datablock &>(db).is_valid())
 				result = 1;
-			
+
 			if (not config.has("validate-all-datablocks"))
 				break;
 		}
@@ -162,7 +159,7 @@ int pr_main(int argc, char *argv[])
 					std::clog << "Stripping datablock " << db.name() << " did not result in a valid file\n";
 					result = 1;
 				}
-				
+
 				if (not config.has("validate-all-datablocks"))
 					break;
 			}
@@ -173,14 +170,14 @@ int pr_main(int argc, char *argv[])
 			if (not f.validate_links())
 				result = 1;
 		}
-		
+
 		if (result == 0 and (config.has("print") or config.has("strip")))
 		{
 			if (config.operands().size() == 1)
 				f.save(std::cout);
 			else
 			{
-				cif::gzio::ofstream out(config.operands()[1]);
+				gxrio::ofstream out(config.operands()[1]);
 				if (not out.is_open())
 					std::cerr << "Could not open output file\n";
 				else

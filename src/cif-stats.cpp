@@ -33,7 +33,7 @@
 #include <iomanip>
 
 #include <cif++/cif++.hpp>
-#include <cif++/gzio.hpp>
+#include <cif++/gxrio.hpp>
 
 namespace fs = std::filesystem;
 
@@ -103,7 +103,7 @@ int pr_main(int argc, char* argv[])
 
 	cif::VERBOSE = vm.count("verbose");
 
-	cif::gzio::ifstream in(vm["input"].as<std::string>());
+	gxrio::ifstream in(vm["input"].as<std::string>());
 	if (not in.is_open())
 		throw std::runtime_error("Could not open file " + vm["input"].as<std::string>());
 

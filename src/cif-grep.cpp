@@ -33,7 +33,7 @@
 
 #include <mcfp/mcfp.hpp>
 #include <cif++/cif++.hpp>
-#include <cif++/gzio.hpp>
+#include <cif++/gxrio.hpp>
 
 namespace fs = std::filesystem;
 
@@ -255,7 +255,7 @@ int pr_main(int argc, char *argv[])
 			if (cif::VERBOSE > 0)
 				std::cerr << f << '\n';
 
-			cif::gzio::ifstream in(f);
+			gxrio::ifstream in(f);
 			if (not in.is_open())
 				throw std::runtime_error("Could not open file " + f.string());
 

@@ -26,6 +26,7 @@
 
 #include "revision.hpp"
 #include <cif++/cif++.hpp>
+#include <cif++/gxrio.hpp>
 #include <filesystem>
 #include <mcfp/mcfp.hpp>
 
@@ -75,7 +76,7 @@ int pr_main(int argc, char *argv[])
 
 	fs::path file = input;
 
-	cif::gzio::ifstream in(file);
+	gxrio::ifstream in(file);
 	if (not in.is_open())
 		throw std::runtime_error("Could not open file " + file.string());
 
@@ -98,7 +99,7 @@ int pr_main(int argc, char *argv[])
 	{
 		file = config.operands().back();
 
-		cif::gzio::ofstream out(file);
+		gxrio::ofstream out(file);
 
 		cif::pdb::write(out, f.front());
 	}

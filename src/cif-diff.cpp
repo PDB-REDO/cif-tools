@@ -27,6 +27,7 @@
 #include "cif++/category.hpp"
 #include <algorithm>
 #include <cif++/item.hpp>
+#include <cif++/gxrio.hpp>
 #include <cstdlib>
 #include <iomanip>
 #include <ranges>
@@ -644,11 +645,11 @@ int pr_main(int argc, char *argv[])
 
 	auto input = config.operands();
 
-	cif::gzio::ifstream if1{ input[0] };
+	gxrio::ifstream if1{ input[0] };
 	if (not if1.is_open())
 		throw std::runtime_error("Could not open file " + input[0]);
 
-	cif::gzio::ifstream if2(input[1]);
+	gxrio::ifstream if2(input[1]);
 	if (not if2.is_open())
 		throw std::runtime_error("Could not open file " + input[1]);
 
